@@ -1,21 +1,12 @@
 <?php
+require_once 'app/controllers/CidadeController.php';
 
-require_once "config/database.php";
+$controller = new CidadeController();
 
-$db = Database::getInstance();
-$conn = $db->getConnection();
 
-echo "Conexão realizada com sucesso!";
+$controller->store();
 
-//inserindo primeira cidade manualmente
-$stmt = $conn->prepare(
-    "INSERT INTO cidades (nome, estado) VALUES (?, ?)"
-);
-$stmt->execute(["Itapira", "SP"]);
 
-//Realizando Primeira Consulta
-$stmt = $conn->query("SELECT * FROM cidades");
-$cidades = $stmt->fetchAll(PDO::FETCH_ASSOC);
-echo "<pre>";
-print_r($cidades);
-echo "</pre>";
+$controller->index();
+
+?>
